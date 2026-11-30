@@ -15,6 +15,7 @@
  */
 
 #pragma once
+// #define QWERTY_DISABLED
 
 #ifdef OLED_ENABLE
 #    define OLED_LAYOUT_VERTICAL
@@ -34,6 +35,6 @@
 #    define RGBLIGHT_SAT_STEP 8
 #    define RGBLIGHT_VAL_STEP 8
 #    ifndef RGBLIGHT_LIMIT_VAL
-#    	define RGBLIGHT_LIMIT_VAL 150
+#        define RGBLIGHT_LIMIT_VAL 150
 #    endif
 #endif

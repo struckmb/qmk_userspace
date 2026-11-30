@@ -9,7 +9,7 @@
 // #define QWERTY_DISABLED
 
 #ifdef KEY_OVERRIDE_ENABLE
-const key_override_t sz_noted_shift_override = ko_make_with_layers(MOD_MASK_SHIFT, _BASE_R_MID_(DE_SS), DE_UCSZ, (layer_state_t)1 << _NOTED);
+const key_override_t sz_noted_shift_override = ko_make_with_layers(MOD_MASK_SHIFT, LT(_SYMB, DE_SS), DE_UCSZ, (layer_state_t)1 << _NOTED);
 
 #    ifndef QWERTY_DISABLED
 const key_override_t sz_qwert_shift_override = ko_make_with_layers(MOD_MASK_SHIFT, PTR(DE_SS), DE_UCSZ, (layer_state_t)1 << _QWERT);
@@ -106,18 +106,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     }
 
     switch (keycode) {
-        case LY_TOGG:
-#ifndef QWERTY_DISABLED
-            if (record->event.pressed) {
-                uint8_t current_default = get_highest_layer(default_layer_state);
-                if (current_default == _QWERT) {
-                    set_single_persistent_default_layer(_NOTED);
-                } else {
-                    set_single_persistent_default_layer(_QWERT);
-                }
-            }
-#endif // QWERTY_DISABLED
-            return false;
         case SZ_COMBO:
             if (record->event.pressed) {
                 tap_code16(get_mods() & MOD_MASK_SHIFT ? DE_UCSZ : DE_SS);
@@ -205,47 +193,56 @@ static void render_thumb_keymap(uint8_t layer) {
     if (is_keyboard_left()) {
         switch (layer) {
             case _SYMB:
-                render_thumb_keys(PSTR("@ "), PSTR("Ret"), PSTR("G^"));
+                render_thumb_keys(PSTR("Esc"), PSTR("Rt"), PSTR("G^"));
                 break;
             case _NAVI:
-                render_thumb_keys(PSTR("Nv"), PSTR("Ret"), PSTR("Tb"));
+                render_thumb_keys(PSTR(">C "), PSTR("Rt"), PSTR(">C"));
                 break;
             case _NUMS:
-                render_thumb_keys(PSTR("Nv"), PSTR(" , "), PSTR("Tb"));
+                render_thumb_keys(PSTR(">C "), PSTR("Rt"), PSTR(">C"));
+                break;
+            case _CONF:
+                render_thumb_keys(PSTR(""), PSTR(""), PSTR(""));
                 break;
             default:
-                render_thumb_keys(PSTR("Ec"), PSTR("Ret"), PSTR("Tb"));
+                render_thumb_keys(PSTR("Esc"), PSTR("Rt"), PSTR("Tb"));
                 break;
         }
     } else {
 #    ifdef KEYBOARD_draculad
         switch (layer) {
             case _SYMB:
-                render_thumb_keys(PSTR("Spc"), PSTR(""), PSTR("RAlt"));
+                render_thumb_keys(PSTR("Spc"), PSTR(" "), PSTR(" @"));
                 break;
             case _NAVI:
-                render_thumb_keys(PSTR("lnS"), PSTR(""), PSTR("Base"));
+                render_thumb_keys(PSTR("RAlt"), PSTR(""), PSTR("Par"));
                 break;
             case _NUMS:
-                render_thumb_keys(PSTR("  0"), PSTR(""), PSTR(" ."));
+                render_thumb_keys(PSTR(" 0 "), PSTR(" "), PSTR(" ."));
+                break;
+            case _CONF:
+                render_thumb_keys(PSTR("Br-"), PSTR(" "), PSTR("Br+"));
                 break;
             default:
-                render_thumb_keys(PSTR("Spc"), PSTR(""), PSTR("BSpc"));
+                render_thumb_keys(PSTR("Spc"), PSTR(" "), PSTR("Del"));
                 break;
         }
 #    else
         switch (layer) {
             case _SYMB:
-                render_thumb_keys(PSTR("Bsp"), PSTR("Spc"), PSTR("RAlt"));
+                render_thumb_keys(PSTR("@ "), PSTR("Spc"), PSTR("Par"));
                 break;
             case _NAVI:
-                render_thumb_keys(PSTR("Bsp"), PSTR("s"), PSTR("Base"));
+                render_thumb_keys(PSTR("Par"), PSTR("RAlt"), PSTR("s"));
                 break;
             case _NUMS:
-                render_thumb_keys(PSTR(","), PSTR("0"), PSTR("."));
+                render_thumb_keys(PSTR("."), PSTR("0"), PSTR(","));
+                break;
+            case _CONF:
+                render_thumb_keys(PSTR("Br-"), PSTR(""), PSTR("Br+"));
                 break;
             default:
-                render_thumb_keys(PSTR("Bsp"), PSTR("Spc"), PSTR("Del"));
+                render_thumb_keys(PSTR("Del"), PSTR("Spc"), PSTR("Bsp"));
                 break;
         }
 #    endif
@@ -306,6 +303,9 @@ bool oled_task_user(void) {
                 oled_write_ln_P(PSTR(" > Point\n"), false);
                 break;
 #        endif // POINTING_DEVICE_ENABLE
+            case _CONF:
+                oled_write_ln_P(PSTR("  > Conf\n"), false);
+                break;
             default:
                 oled_write_ln_P(PSTR("        \n"), false);
                 break;
@@ -381,6 +381,9 @@ bool oled_task_user(void) {
                 oled_write_ln_P(PSTR("Pointer   "), false);
                 break;
 #        endif // POINTING_DEVICE_ENABLE
+            case _CONF:
+                oled_write_ln_P(PSTR("Configure "), false);
+                break;
             default:
                 oled_write_ln_P(PSTR("None      "), false);
                 break;
