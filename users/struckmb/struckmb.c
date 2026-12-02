@@ -1,4 +1,7 @@
 #include "struckmb.h"
+#ifdef OS_DETECTION_ENABLE
+#    include "os_detection.h"
+#endif
 
 // #define CAPS_WORD_ENABLE
 // #define COMBO_ENABLE
@@ -106,14 +109,24 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     }
 
     switch (keycode) {
-        case SZ_COMBO:
+#ifdef OS_DETECTION_ENABLE
+        case LCTL_T(KC_ENT):
+            if (!record->tap.count && (detected_host_os() == OS_MACOS || detected_host_os() == OS_IOS)) {
+                if (record->event.pressed) {
+                    register_code(KC_LGUI);
+                } else {
+                    unregister_code(KC_LGUI);
+                }
+                return false;
+            }
+            break;
+#endif        case SZ_COMBO:
             if (record->event.pressed) {
                 tap_code16(get_mods() & MOD_MASK_SHIFT ? DE_UCSZ : DE_SS);
             }
             return false;
-        default:
-            return true;
     }
+    return true;
 }
 
 #ifdef CAPS_WORD_ENABLE
