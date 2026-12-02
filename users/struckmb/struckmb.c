@@ -120,7 +120,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 return false;
             }
             break;
-#endif        case SZ_COMBO:
+#endif // OS_DETECTION_ENABLE
+            case SZ_COMBO:
             if (record->event.pressed) {
                 tap_code16(get_mods() & MOD_MASK_SHIFT ? DE_UCSZ : DE_SS);
             }
