@@ -36,8 +36,8 @@ enum custom_layers {
 #define PTR(kc) kc
 
 #ifdef QWERTY_DISABLED
-#    define TO_NOTE KC_NO
-#    define TO_QWER KC_NO
+#    define TO_NOTE TO(_NOTED)
+#    define TO_QWER TO(_NOTED)
 #else
 #    define TO_NOTE PDF(_NOTED)
 #    define TO_QWER PDF(_QWERT)
@@ -51,12 +51,12 @@ enum custom_layers {
 // ==================================================================================
 // DIE GLOBALEN DAUMEN-BAUSTEINE
 // ==================================================================================
-#define BASE_L3_TMB LT(_NAVI, KC_ESC), LGUI_T(KC_ENT), LT(_NUMS, KC_TAB)
-#define ADD_L3_TMB MO(_CONF), KC_TRNS, MO(_CONF)
+#define BASE_L3_TMB LT(_NAVI, KC_ESC), LCTL_T(KC_ENT), LT(_NUMS, KC_TAB)
 #define BASE_RI_TMB KC_SPC, LT(_NAVI, KC_BSPC)
 #define BASE_R2_TMB LT(_NAVI, KC_BSPC), KC_SPC
 #define BASE_RA_TMB LT(_NUMS, KC_DEL)
 #define BASE_R3_TMB BASE_R2_TMB, BASE_RA_TMB
+#define ADD_L3_TMB MO(_CONF), KC_TRNS, MO(_CONF)
 
 // ==================================================================================
 // DIE BASIS-EBENEN (3x5/6 ANORDNUNG)
@@ -74,7 +74,7 @@ enum custom_layers {
 #define NOTED_L_BOT ADD_BOT, NOTED_L5_BOT
 #define NOTED_R_TOP NOTED_R5_TOP, DE_J
 #define NOTED_R_MID NOTED_R5_MID, LT(_SYMB, DE_SS)
-#define NOTED_R_BOT NOTED_R5_BOT, RCTL_T(KC_APP)
+#define NOTED_R_BOT NOTED_R5_BOT, RSFT_T(KC_APP)
 
 #ifndef QWERTY_DISABLED
 /* --- QWERT LAYER --- */
@@ -89,7 +89,7 @@ enum custom_layers {
 #    define QWERT_L_BOT ADD_BOT, QWERT_L5_BOT
 #    define QWERT_R_TOP QWERT_R5_TOP, DE_UDIA
 #    define QWERT_R_MID QWERT_R5_MID, LT(_SYMB, DE_ADIA)
-#    define QWERT_R_BOT QWERT_R5_BOT, RCTL_T(KC_APP)
+#    define QWERT_R_BOT QWERT_R5_BOT, RSFT_T(KC_APP)
 #endif
 
 // ==================================================================================
