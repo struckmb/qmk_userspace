@@ -94,6 +94,11 @@ compile_keyboard() {
                         echo "--> Fehler beim QMK Befehl für ${keyboard} (${flash_side})!" >&2
                         return 1
                     fi
+                elif [ "$keyboard" = "$KB_CHARYBDIS" ]; then
+                    if ! run_command "$CMD" "$ACTION" -kb "$keyboard" -km "$KEYMAP" -bl "uf2-split-${flash_side}"; then
+                        echo "--> Fehler beim QMK Befehl für ${keyboard} (${flash_side})!" >&2
+                        return 1
+                    fi
                 elif ! run_command "$CMD" "$ACTION" -kb "$keyboard" -km "$KEYMAP"; then
                     echo "--> Fehler beim QMK Befehl für ${keyboard} (${flash_side})!" >&2
                     return 1
@@ -107,6 +112,15 @@ compile_keyboard() {
                 echo "keyboard: ${keyboard}, keymap: ${KEYMAP}, side: ${SIDE}"
             fi
             if ! run_command "$CMD" "$ACTION" -kb "$keyboard" -km "$KEYMAP" -bl "dfu-util-split-${SIDE}"; then
+                echo "--> Fehler beim QMK Befehl für ${keyboard} (${SIDE})!" >&2
+                return 1
+            fi
+            return 0
+        elif [ "$keyboard" = "$KB_CHARYBDIS" ]; then
+            if [ "$TEST_MODE" = "false" ]; then
+                echo "keyboard: ${keyboard}, keymap: ${KEYMAP}, side: ${SIDE}"
+            fi
+            if ! run_command "$CMD" "$ACTION" -kb "$keyboard" -km "$KEYMAP" -bl "uf2-split-${SIDE}"; then
                 echo "--> Fehler beim QMK Befehl für ${keyboard} (${SIDE})!" >&2
                 return 1
             fi

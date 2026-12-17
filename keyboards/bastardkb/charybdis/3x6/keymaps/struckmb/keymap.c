@@ -28,17 +28,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         NUMS_L_BOT, NUMS_R_BOT, //
         NUMS_L3_TMB, NUMS_R2_TMB),
 
-#ifdef POINTING_DEVICE_ENABLE
-#    define CHARYBDIS_EMPTY_ROW KC_2NO, KC_2NO, KC_2NO
-    [_PNTR] = CHARYBDIS_MAP(                                //
-        KC_2NO, KC_NO, S_D_MOD, DPI_MOD, KC_NO,             //
-        CHARYBDIS_EMPTY_ROW,                                //
-        KC_NO, MS_BTN4, DRG_TOG, DRGSCRL, SNIPING, MS_BTN5, //
-        OS_MEH, OS_LCTL, OS_LSFT, OS_LALT, OS_LGUI, KC_NO,  //
-        CHARYBDIS_EMPTY_ROW,                                //
-        KC_NO, SNIPING, DRGSCRL, DRG_TOG, KC_NO, KC_RCTL,   //
-        KC_NO, MS_BTN1, MS_BTN2, MS_BTN1, MS_BTN3),
-#endif // POINTING_DEVICE_ENABLE
+#ifndef MOUSEKEY_DISABLED
+#    define CHARYBDIS_PNTR KC_TRNS, DRGSCRL, SNIPING, SNIPING, DRGSCRL, KC_TRNS
+    [_PNTR] = CHARYBDIS_MAP(        //
+        PNTR_L_TOP, PNTR_R_TOP,     //
+        PNTR_L_MID, CHARYBDIS_PNTR, //
+        CHARYBDIS_PNTR, PNTR_R_BOT, //
+        PNTR_L3_TMB, PNTR_R2_TMB),
+#endif // MOUSEKEY_DISABLED
 
     [_SYMB] = CHARYBDIS_MAP(    //
         SYMB_L_TOP, SYMB_R_TOP, //

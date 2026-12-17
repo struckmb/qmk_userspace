@@ -21,9 +21,9 @@ enum custom_layers {
 #endif
     _NAVI,
     _NUMS,
-#ifdef POINTING_DEVICE_ENABLE
+#ifndef MOUSEKEY_DISABLE
     _PNTR,
-#endif // POINTING_DEVICE_ENABLE
+#endif // MOUSEKEY_DISABLE
     _SYMB,
     _CONF
 };
@@ -33,7 +33,11 @@ enum custom_layers {
 #else
 #    define _BASE_CENTER_(kc) kc
 #endif
-#define PTR(kc) kc
+#ifndef MOUSEKEY_DISABLE
+#    define PTR(kc) LT(_PNTR, kc)
+#else
+#    define PTR(kc) kc
+#endif
 
 #ifdef QWERTY_DISABLED
 #    define TO_NOTE TO(_NOTED)
@@ -136,25 +140,27 @@ enum custom_layers {
 #define NAVI_RA_TMB DE_SLNG
 #define NAVI_R3_TMB NAVI_R2_TMB, NAVI_RA_TMB
 
+#ifndef MOUSEKEY_DISABLE
 /* --- MOUSE LAYER --- */
-#define PNTR_L5_TOP MS_BTN4, MS_WHLD, MS_UP, MS_WHLU, MS_BTN5
-#define PNTR_L5_MID MS_WHLL, MS_LEFT, MS_DOWN, MS_RGHT, MS_WHLR
-#define PNTR_L5_BOT KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
-#define PNTR_R5_TOP KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
-#define PNTR_R5_MID KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
-#define PNTR_R5_BOT KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
-#define PNTR_L_TOP ADD_TOP, PNTR_L5_TOP
-#define PNTR_L_MID ADD_MID, PNTR_L5_MID
-#define PNTR_L_BOT ADD_BOT, PNTR_L5_BOT
-#define PNTR_R_TOP PNTR_R5_TOP, KC_NO
-#define PNTR_R_MID PNTR_R5_MID, KC_NO
-#define PNTR_R_BOT PNTR_R5_BOT, KC_NO
+#    define PNTR_L5_TOP MS_BTN4, MS_WHLD, MS_UP, MS_WHLU, MS_BTN5
+#    define PNTR_L5_MID MS_WHLL, MS_LEFT, MS_DOWN, MS_RGHT, MS_WHLR
+#    define PNTR_L5_BOT KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+#    define PNTR_R5_TOP KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+#    define PNTR_R5_MID KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+#    define PNTR_R5_BOT KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+#    define PNTR_L_TOP ADD_TOP, PNTR_L5_TOP
+#    define PNTR_L_MID ADD_MID, PNTR_L5_MID
+#    define PNTR_L_BOT ADD_BOT, PNTR_L5_BOT
+#    define PNTR_R_TOP PNTR_R5_TOP, KC_NO
+#    define PNTR_R_MID PNTR_R5_MID, KC_NO
+#    define PNTR_R_BOT PNTR_R5_BOT, KC_NO
 // Thumbs
-#define PNTR_L3_TMB MS_BTN3, MS_BTN1, MS_BTN2
-#define PNTR_RI_TMB MS_BTN1, MS_BTN2
-#define PNTR_R2_TMB MS_BTN1, MS_BTN2
-#define PNTR_RA_TMB MS_BTN3
-#define PNTR_R3_TMB PNTR_R2_TMB, PNTR_RA_TMB
+#    define PNTR_L3_TMB MS_BTN3, MS_BTN1, MS_BTN2
+#    define PNTR_RI_TMB MS_BTN1, MS_BTN2
+#    define PNTR_R2_TMB MS_BTN1, MS_BTN2
+#    define PNTR_RA_TMB MS_BTN3
+#    define PNTR_R3_TMB PNTR_R2_TMB, PNTR_RA_TMB
+#endif
 
 /* --- SYMBOL LAYER --- */
 #define SYMB_L5_TOP DE_ELLP, DE_UNDS, DE_LBRC, DE_RBRC, DE_CIRC

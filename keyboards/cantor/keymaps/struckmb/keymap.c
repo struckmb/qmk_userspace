@@ -28,6 +28,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         NUMS_L_BOT, NUMS_R_BOT, //
         NUMS_L3_TMB, NUMS_R3_TMB),
 
+#if defined(MOUSEKEY_ENABLE) || defined(POINTING_DEVICE_ENABLE)
+    [_PNTR] = CANTOR_MAP(       //
+        PNTR_L_TOP, PNTR_R_TOP, //
+        PNTR_L_MID, PNTR_R_MID, //
+        PNTR_L_BOT, PNTR_R_BOT, //
+        PNTR_L3_TMB, PNTR_R3_TMB),
+#endif
+
     [_SYMB] = CANTOR_MAP(       //
         SYMB_L_TOP, SYMB_R_TOP, //
         SYMB_L_MID, SYMB_R_MID, //

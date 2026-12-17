@@ -1,6 +1,11 @@
 # Charybdis Mini (3x6) keymap
 
-The POINTER layer is altered to meet charybdis' needs and special keys:
+Handedness is stored per half. Flash each controller with its matching side:
+`./mmb -f -l charybdis` for the left half and `./mmb -f -r charybdis` for the
+right half.
+
+The POINTER layer is altered to meet charybdis' needs and special keys.
+Hold a `PTR(...)` key on a base layer to activate it; tapping sends the letter:
 
 ## Pointer (Mouse, only if enabled)
 
