@@ -37,9 +37,10 @@
   <g class="key" transform="translate(556 30)"><rect width="56" height="54"/><text class="label" x="28" y="34">&gt;</text></g>
   <g class="key" transform="translate(620 30)"><rect width="56" height="54"/><text class="label" x="28" y="34">=</text></g>
   <g class="key" transform="translate(684 30)"><rect width="56" height="54"/><text class="label" x="28" y="34">&amp;</text></g>
+  <g class="combo-output" transform="translate(670 36)"><title>Combo-Ausgabe: ſ</title><rect width="20" height="18"/><text class="combo-label" x="10" y="13">ſ</text></g>
   <g class="key optional" transform="translate(748 30)"><rect width="56" height="54"/><text class="label" x="28" y="34">ſ</text></g>
 
-  <g class="key optional" transform="translate(20 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">⎋</text></g>
+  <g class="key optional" transform="translate(20 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">⇪</text></g>
   <g class="key" transform="translate(84 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">\</text></g>
   <g class="key" transform="translate(148 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">/</text></g>
   <g class="key" transform="translate(212 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">{</text></g>
@@ -50,9 +51,10 @@
   <g class="key" transform="translate(556 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">)</text></g>
   <g class="key" transform="translate(620 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">-</text></g>
   <g class="key" transform="translate(684 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">:</text></g>
+  <g class="combo-output" transform="translate(670 100)"><title>Combo-Ausgabe: @</title><rect width="20" height="18"/><text class="combo-label" x="10" y="13">@</text></g>
   <g class="key optional" transform="translate(748 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">@</text></g>
 
-  <g class="key optional" transform="translate(20 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">⇧</text></g>
+  <g class="key optional" transform="translate(20 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">⇪W</text></g>
   <g class="key" transform="translate(84 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">#</text></g>
   <g class="key" transform="translate(148 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">$</text></g>
   <g class="key" transform="translate(212 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">|</text></g>

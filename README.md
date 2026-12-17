@@ -47,6 +47,9 @@ bereitstellen.
 
 ![SYMB-Ebene mit Haupt- und Daumentasten](images/symb.svg)
 
+Mit `COMBO_ENABLE` sind zusätzlich `=`+`&` → `ſ` und `-`+`:` → `@`
+konfiguriert.
+
 ### NAVI — Navigation und Satzzeichen
 
 ![NAVI-Ebene mit Haupt- und Daumentasten](images/navi.svg)
@@ -62,10 +65,12 @@ Die rechten Satzzeichentasten der mittleren Reihe geben beim Tippen `·`, `‚`,
 
 ![PNTR-Ebene mit Zeigegeräte- und Maustasten](images/pntr.svg)
 
-`PNTR` wird nur einkompiliert, wenn die Firmware `POINTING_DEVICE_ENABLE`
-aktiviert. Die Ebene enthält Trackball-/Maussteuerung, Maustasten und
-Modifikatortasten. Ihre konkrete Belegung hängt von der jeweiligen
-Zeigegeräte-Konfiguration ab und ist nicht für jede Tastatur Teil der Firmware.
+`PNTR` wird nur bereitgestellt, wenn die Firmware Mausunterstützung über
+`MOUSEKEY_ENABLE` oder `POINTING_DEVICE_ENABLE` aktiviert und
+`MOUSEKEY_DISABLE` nicht gesetzt hat. Die Ebene enthält
+Trackball-/Maussteuerung, Maustasten und Modifikatortasten. Ihre konkrete
+Belegung hängt von der jeweiligen Zeigegeräte-Konfiguration ab und ist nicht
+für jede Tastatur Teil der Firmware.
 Die Grafik zeigt die gemeinsame Userspace-Belegung; die Charybdis verwendet
 eine tastaturspezifische PNTR-Belegung.
 
