@@ -54,6 +54,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 #    ifdef CHARYBDIS_AUTO_SNIPING_ON_LAYER
 layer_state_t layer_state_set_user(layer_state_t state) {
     charybdis_set_pointer_sniping_enabled(layer_state_cmp(state, CHARYBDIS_AUTO_SNIPING_ON_LAYER));
+    charybdis_set_pointer_dragscroll_enabled(layer_state_cmp(state, _NUMS) || layer_state_cmp(state, _NAVI));
     return state;
 }
 #    endif // CHARYBDIS_AUTO_SNIPING_ON_LAYER

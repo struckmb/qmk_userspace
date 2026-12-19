@@ -40,7 +40,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = { //
         PNTR_L5_MID, PNTR_R5_MID, //
         PNTR_L5_BOT, PNTR_R5_BOT, //
         KC_TRNS, KC_TRNS,         // Encoders
-        PNTR_L3_TMB, KC_TRNS, PNTR_RI_TMB),
+        PNTR_L3_TMB, KC_TRNS, PNTR_R2_TMB),
 
     [_SYMB] = DRACULAD_MAP(       //
         SYMB_L5_TOP, SYMB_R5_TOP, //
@@ -57,3 +57,46 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = { //
         CONF_L3_TMB, KC_TRNS, CONF_RI_TMB)
 
 };
+
+#ifdef POINTING_DEVICE_ENABLE
+report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
+    static int16_t scroll_buffer_x     = 0;
+    static int16_t scroll_buffer_y     = 0;
+    static int16_t sniping_remainder_x = 0;
+    static int16_t sniping_remainder_y = 0;
+
+    if (layer_state_cmp(layer_state, _NUMS) || layer_state_cmp(layer_state, _NAVI)) {
+        sniping_remainder_x = 0;
+        sniping_remainder_y = 0;
+        scroll_buffer_x += mouse_report.x;
+        scroll_buffer_y -= mouse_report.y;
+        mouse_report.x = 0;
+        mouse_report.y = 0;
+
+        if (scroll_buffer_x > 6 || scroll_buffer_x < -6) {
+            mouse_report.h  = scroll_buffer_x > 0 ? 1 : -1;
+            scroll_buffer_x = 0;
+        }
+        if (scroll_buffer_y > 6 || scroll_buffer_y < -6) {
+            mouse_report.v  = scroll_buffer_y > 0 ? 1 : -1;
+            scroll_buffer_y = 0;
+        }
+    } else if (layer_state_cmp(layer_state, _PNTR)) {
+        scroll_buffer_x = 0;
+        scroll_buffer_y = 0;
+        sniping_remainder_x += mouse_report.x;
+        sniping_remainder_y += mouse_report.y;
+        mouse_report.x = sniping_remainder_x / 2;
+        mouse_report.y = sniping_remainder_y / 2;
+        sniping_remainder_x %= 2;
+        sniping_remainder_y %= 2;
+    } else {
+        scroll_buffer_x     = 0;
+        scroll_buffer_y     = 0;
+        sniping_remainder_x = 0;
+        sniping_remainder_y = 0;
+    }
+
+    return mouse_report;
+}
+#endif // POINTING_DEVICE_ENABLE

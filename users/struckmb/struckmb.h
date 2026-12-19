@@ -142,7 +142,7 @@ enum custom_layers {
 
 #ifndef MOUSEKEY_DISABLE
 /* --- MOUSE LAYER --- */
-#    define PNTR_L5_TOP MS_BTN4, MS_WHLD, MS_UP, MS_WHLU, MS_BTN5
+#    define PNTR_L5_TOP MS_WHLD, MS_BTN4, MS_UP, MS_BTN5, MS_WHLU
 #    define PNTR_L5_MID MS_WHLL, MS_LEFT, MS_DOWN, MS_RGHT, MS_WHLR
 #    define PNTR_L5_BOT KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 #    define PNTR_R5_TOP KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
@@ -156,9 +156,9 @@ enum custom_layers {
 #    define PNTR_R_BOT PNTR_R5_BOT, KC_NO
 // Thumbs
 #    define PNTR_L3_TMB MS_BTN3, MS_BTN1, MS_BTN2
-#    define PNTR_RI_TMB MS_BTN1, MS_BTN2
-#    define PNTR_R2_TMB MS_BTN1, MS_BTN2
-#    define PNTR_RA_TMB MS_BTN3
+#    define PNTR_RI_TMB MS_BTN3, MS_BTN1
+#    define PNTR_R2_TMB MS_BTN1, MS_BTN3
+#    define PNTR_RA_TMB MS_BTN2
 #    define PNTR_R3_TMB PNTR_R2_TMB, PNTR_RA_TMB
 #endif
 

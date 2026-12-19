@@ -314,7 +314,7 @@ bool oled_task_user(void) {
                 break;
 #        ifdef POINTING_DEVICE_ENABLE
             case _PNTR:
-                oled_write_ln_P(PSTR(" > Point\n"), false);
+                oled_write_ln_P(PSTR(" > Mouse\n"), false);
                 break;
 #        endif // POINTING_DEVICE_ENABLE
             case _CONF:

@@ -24,11 +24,13 @@
 // ==================================================================================
 #ifdef POINTING_DEVICE_ENABLE
 #    define SPLIT_POINTING_ENABLE
-#    define PIMORONI_TRACKBALL_ADDRESS 0x0A
-#    define POINTING_DEVICE_COMBINED
-#    define POINTING_DEVICE_RIGHT
 #    define PIMORONI_TRACKBALL_SCALE 5
-#    define PIMORONI_TRACKBALL_ROTATE
+#    define PIMORONI_TRACKBALL_ADDRESS 0x0A
+#    define POINTING_DEVICE_RIGHT
+// #    define POINTING_DEVICE_COMBINED
+// #    define POINTING_DEVICE_ROTATION_90
+// #    define POINTING_DEVICE_ROTATION_180
+#    define POINTING_DEVICE_ROTATION_270
 #endif
 
 #ifdef RGBLIGHT_ENABLE
