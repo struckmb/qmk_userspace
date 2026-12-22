@@ -37,8 +37,8 @@
   <g class="key" transform="translate(556 30)"><rect width="56" height="54"/><text class="label" x="28" y="34">&gt;</text></g>
   <g class="key" transform="translate(620 30)"><rect width="56" height="54"/><text class="label" x="28" y="34">=</text></g>
   <g class="key" transform="translate(684 30)"><rect width="56" height="54"/><text class="label" x="28" y="34">&amp;</text></g>
-  <g class="combo-output" transform="translate(670 36)"><title>Combo-Ausgabe: ſ</title><rect width="20" height="18"/><text class="combo-label" x="10" y="13">ſ</text></g>
-  <g class="key optional" transform="translate(748 30)"><rect width="56" height="54"/><text class="label" x="28" y="34">ſ</text></g>
+  <g class="combo-output" transform="translate(670 36)"><title>Combo-Ausgabe: §</title><rect width="20" height="18"/><text class="combo-label" x="10" y="13">ſ</text></g>
+  <g class="key optional" transform="translate(748 30)"><rect width="56" height="54"/><text class="label" x="28" y="34">§</text></g>
 
   <g class="key optional" transform="translate(20 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">⇪</text></g>
   <g class="key" transform="translate(84 94)"><rect width="56" height="54"/><text class="label" x="28" y="34">\</text></g>
@@ -65,7 +65,7 @@
   <g class="key" transform="translate(556 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">&quot;</text></g>
   <g class="key" transform="translate(620 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">'</text></g>
   <g class="key" transform="translate(684 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">;</text></g>
-  <g class="key optional" transform="translate(748 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">§</text></g>
+  <g class="key optional" transform="translate(748 158)"><rect width="56" height="54"/><text class="label" x="28" y="34">ſ</text></g>
 
   <text class="section" x="20" y="238">Orange gestrichelt = optionale Rand-/3. Daumentaste</text>
   <text class="section" x="20" y="270">DAUMEN · LOGISCHE REIHENFOLGE, PHYSISCHE ANORDNUNG VARIIERT</text>

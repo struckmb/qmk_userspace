@@ -161,18 +161,18 @@ const uint16_t PROGMEM ue_qwertz_combo[] = {DE_O, DE_P, COMBO_END};
 const uint16_t PROGMEM ae_qwertz_combo[] = {LALT_T(DE_L), RGUI_T(DE_ODIA), COMBO_END};
 #    endif
 // --- SYMB LAYER COMBOS ---
-const uint16_t PROGMEM ls_symbol_combo[] = {DE_EQL, DE_AMPR, COMBO_END};
-const uint16_t PROGMEM at_symbol_combo[] = {DE_MINS, DE_COLN, COMBO_END};
+const uint16_t PROGMEM sect_symbol_combo[] = {DE_EQL, DE_AMPR, COMBO_END};
+const uint16_t PROGMEM at_symbol_combo[]   = {DE_MINS, DE_COLN, COMBO_END};
 
 combo_t key_combos[COMBO_COUNT] = {
     COMBO(j_noted_combo, DE_J),      // Index 0
     COMBO(sz_noted_combo, SZ_COMBO), // Index 1
 #    ifndef QWERTY_DISABLED
-    COMBO(ue_qwertz_combo, DE_UDIA), // Index 2
-    COMBO(ae_qwertz_combo, DE_ADIA), // Index 3
-#    endif                           // QWERTY_DISABLED
-    COMBO(ls_symbol_combo, DE_SLNG), // Index 4
-    COMBO(at_symbol_combo, DE_AT)    // Index 5
+    COMBO(ue_qwertz_combo, DE_UDIA),   // Index 2
+    COMBO(ae_qwertz_combo, DE_ADIA),   // Index 3
+#    endif                             // QWERTY_DISABLED
+    COMBO(sect_symbol_combo, DE_SECT), // Index 4
+    COMBO(at_symbol_combo, DE_AT)      // Index 5
 };
 
 #    ifndef QWERTY_DISABLED
